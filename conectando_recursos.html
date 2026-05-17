@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquí Estás — Centro de Bienvenida e Integración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  :root {
+    --verde: #1D9E75;
+    --verde-claro: #E1F5EE;
+    --verde-oscuro: #085041;
+    --naranja: #D85A30;
+    --naranja-claro: #FAECE7;
+    --azul: #185FA5;
+    --azul-claro: #E6F1FB;
+    --amarillo: #BA7517;
+    --amarillo-claro: #FAEEDA;
+    --gris-claro: #F5F4F0;
+    --gris-texto: #444441;
+    --gris-suave: #888780;
+    --blanco: #ffffff;
+    --radio: 16px;
+    --radio-sm: 10px;
+    --sombra: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    color: var(--gris-texto);
+    background: var(--gris-claro);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, .brand {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--blanco);
+    border-bottom: 2px solid var(--verde-claro);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 0;
+    gap: 1rem;
+  }
+  .brand {
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--verde-oscuro);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .brand-leaf { font-size: 1.6rem; }
+  .nav-links {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--gris-texto);
+    font-family: 'Nunito', sans-serif; font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover {
+    background: var(--verde-claro); color: var(--verde-oscuro);
+  }
+  .lang-switcher {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .lang-btn {
+    border: 1.5px solid #ccc; background: none;
+    border-radius: 50px; padding: 3px 10px;
+    font-size: 0.82rem; cursor: pointer; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--verde); color: white; border-color: var(--verde);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 60%, #5DCAA5 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { max-width: 800px; margin: auto; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 50px; padding: 0.35rem 1.1rem;
+    font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 span { color: #9FE1CB; }
+  .hero p {
+    font-size: 1.15rem; opacity: 0.93;
+    max-width: 600px; margin: 0 auto 2rem;
+    line-height: 1.75;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: white; color: var(--verde-oscuro);
+    border: none; border-radius: 50px;
+    padding: 0.85rem 2rem; font-size: 1rem;
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline {
+    background: transparent; color: white;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 50px; padding: 0.85rem 2rem;
+    font-size: 1rem; font-family: 'Nunito', sans-serif; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+  /* ── BANDERAS IDIOMAS ── */
+  .idiomas-bar {
+    background: var(--blanco);
+    border-bottom: 1px solid #e8e6e0;
+    padding: 0.7rem 2rem;
+  }
+  .idiomas-inner {
+    max-width: 1100px; margin: auto;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .idiomas-label {
+    font-size: 0.88rem; color: var(--gris-suave); font-weight: 600;
+  }
+  .idioma-flag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 14px; border-radius: 50px;
+    background: var(--gris-claro); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; border: 1.5px solid transparent;
+    transition: all 0.2s; text-decoration: none; color: var(--gris-texto);
+  }
+  .idioma-flag:hover, .idioma-flag.active {
+    background: var(--verde-claro); border-color: var(--verde); color: var(--verde-oscuro);
+  }
+
+  /* ── SECCIONES GENERALES ── */
+  section { padding: 4rem 2rem; }
+  .section-inner { max-width: 1100px; margin: auto; }
+  .section-title {
+    font-size: 1.9rem; font-weight: 800;
+    color: var(--verde-oscuro); margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    color: var(--gris-suave); font-size: 1.05rem;
+    margin-bottom: 2.5rem; max-width: 600px;
+  }
+  .section-divider {
+    width: 60px; height: 4px; border-radius: 4px;
+    background: var(--verde); margin-bottom: 1.2rem;
+  }
+
+  /* ── TARJETAS QUÉ OFRECEMOS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .card {
+    background: white;
+    border-radius: var(--radio);
+    padding: 1.6rem;
+    box-shadow: var(--sombra);
+    border: 1px solid #eee;
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card-icon {
+    width: 54px; height: 54px; border-radius: var(--radio-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1rem;
+  }
+  .card-icon.verde { background: var(--verde-claro); color: var(--verde-oscuro); }
+  .card-icon.naranja { background: var(--naranja-claro); color: var(--naranja); }
+  .card-icon.azul { background: var(--azul-claro); color: var(--azul); }
+  .card-icon.amarillo { background: var(--amarillo-claro); color: var(--amarillo); }
+  .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .card p { font-size: 0.92rem; color: var(--gris-suave); line-height: 1.6; }
+
+  /* ── PASOS ── */
+  .pasos-section { background: var(--blanco); }
+  .pasos-lista {
+    display: flex; flex-direction: column; gap: 1rem;
+    max-width: 750px;
+  }
+  .paso {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: var(--gris-claro);
+    border-radius: var(--radio);
+    padding: 1.2rem 1.5rem;
+    border-left: 4px solid var(--verde);
+  }
+  .paso-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--verde); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .paso-txt h4 { font-weight: 700; margin-bottom: 0.2rem; font-size: 1rem; }
+  .paso-txt p { font-size: 0.92rem; color: var(--gris-suave); }
+
+  /* ── AYUDAS ── */
+  .ayudas-section { background: var(--verde-claro); }
+  .ayudas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .ayuda-card {
+    background: white; border-radius: var(--radio);
+    padding: 1.5rem; box-shadow: var(--sombra);
+  }
+  .ayuda-badge {
+    display: inline-block;
+    padding: 3px 12px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .badge-renta { background: #E1F5EE; color: #085041; }
+  .badge-vivienda { background: #FAEEDA; color: #633806; }
+  .badge-educacion { background: #E6F1FB; color: #0C447C; }
+  .badge-salud { background: #FAECE7; color: #712B13; }
+  .badge-empleo { background: #EAF3DE; color: #27500A; }
+  .ayuda-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .ayuda-card p { font-size: 0.9rem; color: var(--gris-suave); margin-bottom: 0.8rem; }
+  .ayuda-link {
+    font-size: 0.88rem; font-weight: 700; color: var(--verde);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .ayuda-link:hover { color: var(--verde-oscuro); }
+
+  /* ── EMPLEO ── */
+  .empleo-section { background: var(--blanco); }
+  .empleo-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 680px) { .empleo-inner { grid-template-columns: 1fr; } }
+  .empleo-pasos { display: flex; flex-direction: column; gap: 0.8rem; }
+  .empleo-paso {
+    display: flex; gap: 1rem; align-items: center;
+    padding: 0.9rem 1.2rem; background: var(--gris-claro);
+    border-radius: var(--radio-sm);
+  }
+  .empleo-ico { font-size: 1.4rem; flex-shrink: 0; }
+  .empleo-paso p { font-size: 0.92rem; }
+  .empleo-paso strong { display: block; font-weight: 700; }
+  .talleres-lista { display: flex; flex-direction: column; gap: 0.7rem; }
+  .taller {
+    background: var(--verde-claro);
+    border-radius: var(--radio-sm); padding: 0.9rem 1.2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .taller p { font-size: 0.9rem; font-weight: 600; }
+  .taller-horario {
+    font-size: 0.8rem; color: var(--verde-oscuro);
+    font-weight: 700; white-space: nowrap;
+  }
+
+  /* ── DERECHOS ── */
+  .derechos-section { background: #f0f7ff; }
+  .derechos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  .derecho {
+    background: white; border-radius: var(--radio);
+    padding: 1.3rem; display: flex; gap: 1rem; align-items: flex-start;
+    border-top: 3px solid var(--azul);
+  }
+  .derecho-ico { font-size: 1.5rem; flex-shrink: 0; color: var(--azul); }
+  .derecho h4 { font-weight: 700; font-size: 0.97rem; margin-bottom: 0.25rem; }
+  .derecho p { font-size: 0.88rem; color: var(--gris-suave); }
+
+  /* ── CONTACTO ── */
+  .contacto-section { background: var(--verde-oscuro); color: white; }
+  .contacto-section .section-title { color: #9FE1CB; }
+  .contacto-section .section-sub { color: rgba(255,255,255,0.75); }
+  .contacto-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .contacto-card {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: var(--radio); padding: 1.4rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .contacto-card i { font-size: 1.8rem; color: #9FE1CB; }
+  .contacto-card h4 { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1rem; }
+  .contacto-card p, .contacto-card a {
+    font-size: 0.92rem; color: rgba(255,255,255,0.8);
+    text-decoration: none; line-height: 1.5;
+  }
+  .contacto-card a:hover { color: white; text-decoration: underline; }
+  .horario-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.3rem; }
+  .horario-badge {
+    font-size: 0.78rem; padding: 3px 10px; border-radius: 50px;
+    background: rgba(255,255,255,0.15); color: white; font-weight: 600;
+  }
+
+  /* ── MAPA MOCK ── */
+  .mapa-mock {
+    background: #e8f4e8;
+    border-radius: var(--radio);
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.5rem;
+    border: 2px dashed #9FE1CB;
+    margin-top: 1.5rem;
+    color: var(--verde-oscuro);
+  }
+  .mapa-mock i { font-size: 3rem; color: var(--verde); }
+  .mapa-mock p { font-weight: 700; font-size: 1.1rem; }
+  .mapa-mock span { font-size: 0.9rem; color: var(--gris-suave); }
+
+  /* ── ACCESIBILIDAD ── */
+  .accesibilidad-bar {
+    background: #333; color: white;
+    padding: 0.5rem 2rem; font-size: 0.85rem;
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .acc-btn {
+    background: none; border: 1px solid #888; color: white;
+    border-radius: 50px; padding: 3px 12px;
+    cursor: pointer; font-size: 0.82rem;
+    transition: all 0.2s;
+  }
+  .acc-btn:hover { background: #555; border-color: #aaa; }
+
+  /* ── URGENCIA ── */
+  .urgencia-bar {
+    background: #D85A30; color: white;
+    padding: 0.8rem 2rem; text-align: center;
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .urgencia-bar a { color: white; }
+
+  /* ── IDIOMA CONTENIDO ── */
+  [data-lang] { display: none; }
+  [data-lang="es"] { display: inherit; }
+  body[data-active-lang="en"] [data-lang="en"] { display: inherit; }
+  body[data-active-lang="en"] [data-lang="es"] { display: none; }
+  body[data-active-lang="ar"] [data-lang="ar"] { display: inherit; }
+  body[data-active-lang="ar"] [data-lang="es"] { display: none; }
+  body[data-active-lang="fr"] [data-lang="fr"] { display: inherit; }
+  body[data-active-lang="fr"] [data-lang="es"] { display: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #2C2C2A; color: rgba(255,255,255,0.6);
+    padding: 2rem; text-align: center; font-size: 0.9rem;
+  }
+  footer a { color: rgba(255,255,255,0.7); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero { padding: 3.5rem 1.2rem 3rem; }
+    section { padding: 2.8rem 1.2rem; }
+  }
+
+  /* ── TEXTO GRANDE ── */
+  body.texto-grande { font-size: 20px; }
+  body.texto-grande .card p, body.texto-grande .ayuda-card p,
+  body.texto-grande .paso-txt p { font-size: 1.05rem; }
+
+  /* ── ALTO CONTRASTE ── */
+  body.alto-contraste {
+    background: #000; color: #fff;
+    --gris-claro: #111; --blanco: #1a1a1a; --gris-suave: #ccc;
+  }
+  body.alto-contraste .card, body.alto-contraste .ayuda-card,
+  body.alto-contraste .derecho {
+    background: #1a1a1a; border-color: #555; color: white;
+  }
+
+  .skip-link {
+    position: absolute; left: -999px;
+    background: var(--verde); color: white;
+    padding: 8px 16px; border-radius: 0 0 8px 8px;
+    font-weight: 700; text-decoration: none; z-index: 999;
+  }
+  .skip-link:focus { left: 50%; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+
+<a href="#contenido-principal" class="skip-link">Ir al contenido principal</a>
+
+<!-- Barra accesibilidad -->
+<div class="accesibilidad-bar" role="toolbar" aria-label="Herramientas de accesibilidad">
+  <span>♿ Accesibilidad:</span>
+  <button class="acc-btn" onclick="toggleTextoGrande()" aria-pressed="false" id="btn-texto">
+    <i class="ti ti-text-size" aria-hidden="true"></i> Texto grande
+  </button>
+  <button class="acc-btn" onclick="toggleContraste()" aria-pressed="false" id="btn-contraste">
+    <i class="ti ti-contrast" aria-hidden="true"></i> Alto contraste
+  </button>
+  <button class="acc-btn" onclick="leerPagina()" aria-label="Leer página en voz alta">
+    <i class="ti ti-volume" aria-hidden="true"></i> Escuchar
+  </button>
+</div>
+
+<!-- Barra urgencia -->
+<div class="urgencia-bar" role="alert">
+  🆘 ¿Situación de emergencia? Llama ahora: <a href="tel:900123456">900 123 456</a> (gratuito, 24h) &nbsp;|&nbsp; <strong>112</strong> emergencias
+</div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#" class="brand" aria-label="Aquí Estás - Ir al inicio">
+      <span class="brand-leaf" aria-hidden="true">🌿</span> Aquí Estás
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#pasos">Cómo acceder</a>
+      <a href="#ayudas">Ayudas</a>
+      <a href="#empleo">Empleo</a>
+      <a href="#derechos">Derechos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+      <button class="lang-btn active" onclick="cambiarIdioma('es')" lang="es">ES</button>
+      <button class="lang-btn" onclick="cambiarIdioma('en')" lang="en">EN</button>
+      <button class="lang-btn" onclick="cambiarIdioma('ar')" lang="ar">AR</button>
+      <button class="lang-btn" onclick="cambiarIdioma('fr')" lang="fr">FR</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Barra idiomas/países -->
+<div class="idiomas-bar" role="complementary" aria-label="Idiomas disponibles">
+  <div class="idiomas-inner">
+    <span class="idiomas-label">🌍 Disponible en:</span>
+    <span class="idioma-flag active">🇪🇸 Español</span>
+    <span class="idioma-flag">🇬🇧 English</span>
+    <span class="idioma-flag">🇲🇦 العربية</span>
+    <span class="idioma-flag">🇫🇷 Français</span>
+    <span class="idioma-flag">🇨🇳 中文</span>
+    <span class="idioma-flag">🇷🇴 Română</span>
+  </div>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero" id="inicio" role="banner">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <i class="ti ti-map-pin" aria-hidden="true"></i>
+      <span data-lang="es">Barrio de La Ribera · Rotterdam</span>
+      <span data-lang="en">La Ribera Neighbourhood · Rotterdam</span>
+      <span data-lang="ar">حي لا ريبيرا · روتردام</span>
+      <span data-lang="fr">Quartier La Ribera · Rotterdam</span>
+    </div>
+
+    <h1>
+      <span data-lang="es">Bienvenido/a a tu<br><span>nuevo hogar</span> 🏠</span>
+      <span data-lang="en">Welcome to your<br><span>new home</span> 🏠</span>
+      <span data-lang="ar">مرحبًا بك في<br><span>منزلك الجديد</span> 🏠</span>
+      <span data-lang="fr">Bienvenue dans votre<br><span>nouveau foyer</span> 🏠</span>
+    </h1>
+
+    <p>
+      <span data-lang="es">Te ayudamos a encontrar recursos, servicios y apoyo en tu nueva ciudad. Estamos aquí para ti, paso a paso.</span>
+      <span data-lang="en">We help you find resources, services and support in your new city. We're here for you, step by step.</span>
+      <span data-lang="ar">نساعدك في إيجاد الموارد والخدمات والدعم في مدينتك الجديدة. نحن هنا من أجلك، خطوة بخطوة.</span>
+      <span data-lang="fr">Nous vous aidons à trouver des ressources, des services et du soutien dans votre nouvelle ville. Nous sommes là pour vous, pas à pas.</span>
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#pasos" class="btn-primary">
+        <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        <span data-lang="es">¿Por dónde empiezo?</span>
+        <span data-lang="en">Where do I start?</span>
+        <span data-lang="ar">من أين أبدأ؟</span>
+        <span data-lang="fr">Par où commencer?</span>
+      </a>
+      <a href="#contacto" class="btn-outline">
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        <span data-lang="es">Hablar con alguien</span>
+        <span data-lang="en">Talk to someone</span>
+        <span data-lang="ar">التحدث مع شخص ما</span>
+        <span data-lang="fr">Parler à quelqu'un</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido-principal">
+
+<!-- ═══════════════ QUÉ OFRECEMOS ═══════════════ -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="section-divider" aria-hidden="true"></div>
+    <h2 class="section-title">
+      <span data-lang="es">¿Qué hacemos por ti?</span>
+      <span data-lang="en">What do we do for you?</span>
+      <span data-lang="ar">ماذا نفعل من أجلك؟</span>
+      <span data-lang="fr">Que faisons-nous pour vous?</span>
+    </h2>
+    <p class="section-sub">
+      <span data-lang="es">Somos un punto de orientación e información gratuito para personas recién llegadas.</span>
+      <span data-lang="en">We are a free information and guidance point for newly arrived people.</span>
+      <span data-lang="ar">نحن نقطة توجيه ومعلومات مجانية للأشخاص الوافدين حديثًا.</span>
+      <span data-lang="fr">Nous sommes un point d'information et d'orientation gratuit pour les nouveaux arrivants.</span>
+    </p>
+
+    <div class="cards-grid" role="list">
+      <article class="card" role="listitem">
+        <div class="card-icon verde" aria-hidden="true"><i class="ti ti-file-certificate"></i></div>
+        <h3>
+          <span data-lang="es">📋 Trámites y documentación</span>
+          <span data-lang="en">📋 Documents & paperwork</span>
+          <span data-lang="ar">📋 الوثائق والإجراءات</span>
+          <span data-lang="fr">📋 Documents et démarches</span>
+        </h3>
+        <p>
+          <span data-lang="es">Te explicamos cómo obtener el NIE, empadronarte, renovar permisos y más.</span>
+          <span data-lang="en">We explain how to get your ID number, register in the city, renew permits and more.</span>
+          <span data-lang="ar">نشرح لك كيفية الحصول على رقم التعريف، التسجيل في المدينة، تجديد التصاريح وأكثر.</span>
+          <span data-lang="fr">Nous vous expliquons comment obtenir votre numéro d'identité, vous inscrire, renouveler vos permis et plus.</span>
+        </p>
+      </article>
+
+      <article class="card" role="listitem">
+        <div class="card-icon naranja" aria-hidden="true"><i class="ti ti-school"></i></div>
+        <h3>
+          <span data-lang="es">🎓 Educación e idiomas</span>
+          <span data-lang="en">🎓 Education & languages</span>
+          <span data-lang="ar">🎓 التعليم واللغات</span>
+          <span data-lang="fr">🎓 Éducation et langues</span>
+        </h3>
+        <p>
+          <span data-lang="es">Clases de español gratuitas, escolarización de menores y formación para adultos.</span>
+          <span data-lang="en">Free Spanish classes, school enrollment for children and adult education.</span>
+          <span data-lang="ar">دروس إسبانية مجانية، تسجيل الأطفال في المدارس والتعليم للبالغين.</span>
+          <span data-lang="fr">Cours d'espagnol gratuits, inscription scolaire des enfants et formation pour adultes.</span>
+        </p>
+      </article>
+
+      <article class="card" role="listitem">
+        <div class="card-icon azul" aria-hidden="true"><i class="ti ti-briefcase"></i></div>
+        <h3>
+          <span data-lang="es">💼 Empleo y formación</span>
+          <span data-lang="en">💼 Employment & training</span>
+          <span data-lang="ar">💼 التوظيف والتدريب</span>
+          <span data-lang="fr">💼 Emploi et formation</span>
+        </h3>
+        <p>
+          <span data-lang="es">Orientación laboral, talleres de CV y entrevistas, bolsa de empleo local.</span>
+          <span data-lang="en">Job guidance, CV and interview workshops, local job board.</span>
+          <span data-lang="ar">التوجيه المهني، ورش عمل السيرة الذاتية والمقابلات، لوحة الوظائف المحلية.</span>
+          <span data-lang="fr">Orientation professionnelle, ateliers CV et entretiens, offres d'emploi locales.</span>
+        </p>
+      </article>
+
+      <article class="card" role="listitem">
+        <div class="card-icon amarillo" aria-hidden="true"><i class="ti ti-heart-handshake"></i></div>
+        <h3>
+          <span data-lang="es">❤️ Atención social y familiar</span>
+          <span data-lang="en">❤️ Social & family support</span>
+          <span data-lang="ar">❤️ الدعم الاجتماعي والأسري</span>
+          <span data-lang="fr">❤️ Soutien social et familial</span>
+        </h3>
+        <p>
+          <span data-lang="es">Asesoramiento psicológico, reagrupación familiar y apoyo a mujeres vulnerables.</span>
+          <span data-lang="en">Psychological support, family reunification and assistance for vulnerable women.</span>
+          <span data-lang="ar">الدعم النفسي، لم شمل الأسرة والمساعدة للنساء الضعيفات.</span>
+          <span data-lang="fr">Soutien psychologique, regroupement familial et aide aux femmes vulnérables.</span>
+        </p>
+      </article>
+
+      <article class="card" role="listitem">
+        <div class="card-icon verde" aria-hidden="true"><i class="ti ti-building-hospital"></i></div>
+        <h3>
+          <span data-lang="es">🏥 Salud y sanidad</span>
+          <span data-lang="en">🏥 Health & healthcare</span>
+          <span data-lang="ar">🏥 الصحة والرعاية الصحية</span>
+          <span data-lang="fr">🏥 Santé et soins</span>
+        </h3>
+        <p>
+          <span data-lang="es">Te acompañamos al médico, te ayudamos a registrarte en el centro de salud.</span>
+          <span data-lang="en">We accompany you to the doctor, help you register at the health centre.</span>
+          <span data-lang="ar">نرافقك إلى الطبيب، ونساعدك على التسجيل في المركز الصحي.</span>
+          <span data-lang="fr">Nous vous accompagnons chez le médecin, nous vous aidons à vous inscrire au centre de santé.</span>
+        </p>
+      </article>
+
+      <article class="card" role="listitem">
+        <div class="card-icon naranja" aria-hidden="true"><i class="ti ti-home"></i></div>
+        <h3>
+          <span data-lang="es">🏘️ Vivienda y alojamiento</span>
+          <span data-lang="en">🏘️ Housing & accommodation</span>
+          <span data-lang="ar">🏘️ الإسكان والمأوى</span>
+          <span data-lang="fr">🏘️ Logement et hébergement</span>
+        </h3>
+        <p>
+          <span data-lang="es">Información sobre alquileres asequibles, ayudas de vivienda y recursos de emergencia.</span>
+          <span data-lang="en">Info on affordable rentals, housing benefits and emergency resources.</span>
+          <span data-lang="ar">معلومات عن الإيجارات الميسورة، إعانات الإسكان وموارد الطوارئ.</span>
+          <span data-lang="fr">Infos sur les loyers abordables, aides au logement et ressources d'urgence.</span>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PASOS ═══════════════ -->
+<section class="pasos-section" id="pasos">
+  <div class="section-inner">
+    <div class="section-divider" aria-hidden="true"></div>
+    <h2 class="section-title">
+      <span data-lang="es">¿Cómo empiezo? Sigue estos pasos</span>
+      <span data-lang="en">How do I start? Follow these steps</span>
+      <span data-lang="ar">كيف أبدأ؟ اتبع هذه الخطوات</span>
+      <span data-lang="fr">Comment commencer? Suivez ces étapes</span>
+    </h2>
+    <p class="section-sub">
+      <span data-lang="es">No hace falta cita previa para el primer contacto. Ven cuando quieras.</span>
+      <span data-lang="en">No appointment needed for your first visit. Come whenever you like.</span>
+      <span data-lang="ar">لا حاجة لموعد مسبق للزيارة الأولى. تعال في أي وقت تشاء.</span>
+      <span data-lang="fr">Pas besoin de rendez-vous pour votre première visite. Venez quand vous voulez.</span>
+    </p>
+
+    <ol class="pasos-lista" aria-label="Pasos para acceder al servicio">
+      <li class="paso">
+        <div class="paso-num" aria-label="Paso 1">1</div>
+        <div class="paso-txt">
+          <h4>
+            <span data-lang="es">🚶 Ven al centro o llámanos</span>
+            <span data-lang="en">🚶 Come to the centre or call us</span>
+            <span data-lang="ar">🚶 تعال إلى المركز أو اتصل بنا</span>
+            <span data-lang="fr">🚶 Venez au centre ou appelez-nous</span>
+          </h4>
+          <p>
+            <span data-lang="es">Estamos en C/ Integración, 12. Abrimos de lunes a viernes, de 9h a 19h. No necesitas papeles ni cita.</span>
+            <span data-lang="en">We are at C/ Integración, 12. Open Monday to Friday, 9am–7pm. No documents or appointment needed.</span>
+            <span data-lang="ar">نحن في شارع التكامل، رقم 12. مفتوح من الاثنين إلى الجمعة، من الساعة 9 صباحًا حتى 7 مساءً. لا حاجة لوثائق أو موعد.</span>
+            <span data-lang="fr">Nous sommes au C/ Integración, 12. Ouvert du lundi au vendredi, de 9h à 19h. Pas de documents ni de rendez-vous nécessaires.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="paso">
+        <div class="paso-num" aria-label="Paso 2">2</div>
+        <div class="paso-txt">
+          <h4>
+            <span data-lang="es">💬 Cuéntanos tu situación</span>
+            <span data-lang="en">💬 Tell us your situation</span>
+            <span data-lang="ar">💬 أخبرنا بوضعك</span>
+            <span data-lang="fr">💬 Dites-nous votre situation</span>
+          </h4>
+          <p>
+            <span data-lang="es">Una de nuestras personas mediadoras te escucha en tu idioma. Todo lo que nos cuentes es confidencial.</span>
+            <span data-lang="en">One of our mediators will listen to you in your language. Everything you tell us is confidential.</span>
+            <span data-lang="ar">أحد وسطائنا سيستمع إليك بلغتك. كل ما تخبرنا به سري.</span>
+            <span data-lang="fr">Un de nos médiateurs vous écoutera dans votre langue. Tout ce que vous nous dites est confidentiel.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="paso">
+        <div class="paso-num" aria-label="Paso 3">3</div>
+        <div class="paso-txt">
+          <h4>
+            <span data-lang="es">📝 Te hacemos un plan personalizado</span>
+            <span data-lang="en">📝 We create a personalized plan</span>
+            <span data-lang="ar">📝 نضع لك خطة شخصية</span>
+            <span data-lang="fr">📝 Nous créons un plan personnalisé</span>
+          </h4>
+          <p>
+            <span data-lang="es">Identificamos tus necesidades y te indicamos exactamente qué recursos y ayudas puedes solicitar.</span>
+            <span data-lang="en">We identify your needs and tell you exactly which resources and benefits you can apply for.</span>
+            <span data-lang="ar">نحدد احتياجاتك ونخبرك بالضبط بالموارد والإعانات التي يمكنك التقدم إليها.</span>
+            <span data-lang="fr">Nous identifions vos besoins et vous indiquons exactement quelles ressources et aides vous pouvez demander.</span>
+          </p>
+        </div>
+      </li>
+
+      <li class="paso">
+        <div class="paso-num" aria-label="Paso 4">4</div>
+        <div class="paso-txt">
+          <h4>
+            <span data-lang="es">🤝 Te acompañamos en el proceso</span>
+            <span data-lang="en">🤝 We support you throughout</span>
+            <span data-lang="ar">🤝 نرافقك طوال العملية</span>
+            <span data-lang="fr">🤝 Nous vous accompagnons tout au long</span>
+          </h4>
+          <p>
+            <span data-lang="es">No estás solo/a. Te ayudamos con los trámites, las citas y cualquier dificultad que aparezca.</span>
+            <span data-lang="en">You are not alone. We help you with paperwork, appointments and any difficulties that arise.</span>
+            <span data-lang="ar">أنت لست وحدك. نساعدك في الأوراق والمواعيد وأي صعوبات تظهر.</span>
+            <span data-lang="fr">Vous n'êtes pas seul(e). Nous vous aidons avec les démarches, les rendez-vous et toute difficulté.</span>
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════ AYUDAS ═══════════════ -->
+<section class="ayudas-section" id="ayudas">
+  <div class="section-inner">
+    <div class="section-divider" aria-hidden="true"></div>
+    <h2 class="section-title">
+      <span data-lang="es">Ayudas y programas disponibles</span>
+      <span data-lang="en">Available benefits & programmes</span>
+      <span data-lang="ar">المزايا والبرامج المتاحة</span>
+      <span data-lang="fr">Aides et programmes disponibles</span>
+    </h2>
+    <p class="section-sub">
+      <span data-lang="es">Muchas ayudas son gratuitas o tienen pocos requisitos. ¡Pregúntanos!</span>
+      <span data-lang="en">Many benefits are free or have few requirements. Just ask us!</span>
+      <span data-lang="ar">كثير من المزايا مجانية أو لها متطلبات قليلة. اسألنا فقط!</span>
+      <span data-lang="fr">De nombreuses aides sont gratuites ou ont peu d'exigences. Demandez-nous!</span>
+    </p>
+
+    <div class="ayudas-grid">
+      <div class="ayuda-card">
+        <span class="ayuda-badge badge-renta">💰 Renta / Income</span>
+        <h3>
+          <span data-lang="es">Ingreso Mínimo Vital</span>
+          <span data-lang="en">Minimum Living Income</span>
+          <span data-lang="ar">دخل المعيشة الأدنى</span>
+          <span data-lang="fr">Revenu Minimum Vital</span>
+        </h3>
+        <p>
+          <span data-lang="es">Prestación económica mensual del Estado para personas con pocos ingresos. Puede pedirla si llevas más de 1 año en España.</span>
+          <span data-lang="en">Monthly state benefit for people with low income. You can apply after 1 year in Spain.</span>
+          <span data-lang="ar">إعانة شهرية من الدولة للأشخاص ذوي الدخل المنخفض. يمكنك التقدم بعد سنة في إسبانيا.</span>
+          <span data-lang="fr">Prestation mensuelle de l'État pour les personnes à faibles revenus. Vous pouvez postuler après 1 an en Espagne.</span>
+        </p>
+        <a href="#contacto" class="ayuda-link">
+          <span data-lang="es">Pedir información</span>
+          <span data-lang="en">Get information</span>
+          <span data-lang="ar">احصل على معلومات</span>
+          <span data-lang="fr">Obtenir des infos</span>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="ayuda-card">
+        <span class="ayuda-badge badge-vivienda">🏠 Vivienda / Housing</span>
+        <h3>
+          <span data-lang="es">Bono Alquiler Joven y Social</span>
+          <span data-lang="en">Young & Social Rent Voucher</span>
+          <span data-lang="ar">قسيمة الإيجار الشباب والاجتماعي</span>
+          <span data-lang="fr">Bon Loyer Jeune et Social</span>
+        </h3>
+        <p>
+          <span data-lang="es">Hasta 250€/mes de ayuda para el alquiler. Disponible para familias con menores o personas en situación vulnerable.</span>
+          <span data-lang="en">Up to €250/month rent assistance. Available for families with children or vulnerable people.</span>
+          <span data-lang="ar">ما يصل إلى 250€ شهريًا كمساعدة للإيجار. متاح للعائلات التي لديها أطفال أو الأشخاص الضعفاء.</span>
+          <span data-lang="fr">Jusqu'à 250€/mois d'aide au loyer. Disponible pour les familles avec enfants ou personnes vulnérables.</span>
+        </p>
+        <a href="#contacto" class="ayuda-link">
+          <span data-lang="es">Pedir información</span>
+          <span data-lang="en">Get information</span>
+          <span data-lang="ar">احصل على معلومات</span>
+          <span data-lang="fr">Obtenir des infos</span>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="ayuda-card">
+        <span class="ayuda-badge badge-educacion">🎓 Educación / Education</span>
+        <h3>
+          <span data-lang="es">Clases de español gratuitas</span>
+          <span data-lang="en">Free Spanish classes</span>
+          <span data-lang="ar">دروس إسبانية مجانية</span>
+          <span data-lang="fr">Cours d'espagnol gratuits</span>
+        </h3>
+        <p>
+          <span data-lang="es">Niveles básico, intermedio y avanzado. También hay clases de refuerzo para escolares y formación para adultos.</span>
+          <span data-lang="en">Basic, intermediate and advanced levels. School tutoring and adult courses also available.</span>
+          <span data-lang="ar">مستويات أساسية ومتوسطة ومتقدمة. كذلك تدريس خصوصي للمدارس ودورات للبالغين.</span>
+          <span data-lang="fr">Niveaux de base, intermédiaire et avancé. Tutorat scolaire et cours pour adultes également disponibles.</span>
+        </p>
+        <a href="#contacto" class="ayuda-link">
+          <span data-lang="es">Apuntarme</span>
+          <span data-lang="en">Sign up</span>
+          <span data-lang="ar">سجل</span>
+          <span data-lang="fr">S'inscrire</span>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="ayuda-card">
+        <span class="ayuda-badge badge-salud">🏥 Salud / Health</span>
+        <h3>
+          <span data-lang="es">Tarjeta Sanitaria Individual</span>
+          <span data-lang="en">Individual Health Card</span>
+          <span data-lang="ar">بطاقة الصحة الفردية</span>
+          <span data-lang="fr">Carte Sanitaire Individuelle</span>
+        </h3>
+        <p>
+          <span data-lang="es">Tienes derecho a atención médica gratuita. Te ayudamos a tramitar tu tarjeta sanitaria sin importar tu situación.</span>
+          <span data-lang="en">You have the right to free healthcare. We help you get your health card regardless of your situation.</span>
+          <span data-lang="ar">لديك الحق في الرعاية الصحية المجانية. نساعدك في الحصول على بطاقتك الصحية بغض النظر عن وضعك.</span>
+          <span data-lang="fr">Vous avez droit aux soins gratuits. Nous vous aidons à obtenir votre carte de santé quelle que soit votre situation.</span>
+        </p>
+        <a href="#contacto" class="ayuda-link">
+          <span data-lang="es">Solicitar</span>
+          <span data-lang="en">Apply</span>
+          <span data-lang="ar">تقدم</span>
+          <span data-lang="fr">Demander</span>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="ayuda-card">
+        <span class="ayuda-badge badge-empleo">💼 Empleo / Employment</span>
+        <h3>
+          <span data-lang="es">Beca Formación y Empleo</span>
+          <span data-lang="en">Training & Employment Grant</span>
+          <span data-lang="ar">منحة التدريب والتوظيف</span>
+          <span data-lang="fr">Bourse Formation et Emploi</span>
+        </h3>
+        <p>
+          <span data-lang="es">Formación gratuita en sectores con demanda: hostelería, limpieza, construcción, cuidados, logística.</span>
+          <span data-lang="en">Free training in high-demand sectors: hospitality, cleaning, construction, care, logistics.</span>
+          <span data-lang="ar">تدريب مجاني في القطاعات عالية الطلب: الضيافة، التنظيف، البناء، الرعاية، اللوجستيات.</span>
+          <span data-lang="fr">Formation gratuite dans les secteurs porteurs: hôtellerie, nettoyage, construction, soins, logistique.</span>
+        </p>
+        <a href="#empleo" class="ayuda-link">
+          <span data-lang="es">Ver talleres</span>
+          <span data-lang="en">See workshops</span>
+          <span data-lang="ar">اعرض الورش</span>
+          <span data-lang="fr">Voir ateliers</span>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="ayuda-card">
+        <span class="ayuda-badge badge-renta">👨‍👩‍👧 Familia / Family</span>
+        <h3>
+          <span data-lang="es">Ayudas para familias con menores</span>
+          <span data-lang="en">Support for families with children</span>
+          <span data-lang="ar">دعم للعائلات التي لديها أطفال</span>
+          <span data-lang="fr">Aide pour familles avec enfants</span>
+        </h3>
+        <p>
+          <span data-lang="es">Comedor escolar gratuito, becas de libros y material, ayudas de emergencia para familias numerosas.</span>
+          <span data-lang="en">Free school meals, book and material grants, emergency support for large families.</span>
+          <span data-lang="ar">وجبات مدرسية مجانية، منح للكتب والمواد، دعم طارئ للعائلات الكبيرة.</span>
+          <span data-lang="fr">Repas scolaires gratuits, bourses pour livres et matériels, aide d'urgence pour les grandes familles.</span>
+        </p>
+        <a href="#contacto" class="ayuda-link">
+          <span data-lang="es">Pedir ayuda</span>
+          <span data-lang="en">Ask for help</span>
+          <span data-lang="ar">اطلب المساعدة</span>
+          <span data-lang="fr">Demander de l'aide</span>
+          <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EMPLEO ═══════════════ -->
+<section class="empleo-section" id="empleo">
+  <div class="section-inner">
+    <div class="section-divider" aria-hidden="true"></div>
+    <h2 class="section-title">
+      <span data-lang="es">Buscar trabajo: pasos claros</span>
+      <span data-lang="en">Finding a job: clear steps</span>
+      <span data-lang="ar">إيجاد وظيفة: خطوات واضحة</span>
+      <span data-lang="fr">Trouver un emploi: étapes claires</span>
+    </h2>
+    <p class="section-sub">
+      <span data-lang="es">Tanto si tienes experiencia como si no, te ayudamos a encontrar trabajo.</span>
+      <span data-lang="en">Whether or not you have experience, we help you find work.</span>
+      <span data-lang="ar">سواء كان لديك خبرة أم لا، نساعدك في إيجاد عمل.</span>
+      <span data-lang="fr">Que vous ayez de l'expérience ou non, nous vous aidons à trouver un emploi.</span>
+    </p>
+
+    <div class="empleo-inner">
+      <div>
+        <h3 style="margin-bottom:1rem; font-size:1.1rem; color: var(--verde-oscuro);">
+          <span data-lang="es">🗺️ Itinerario de empleo</span>
+          <span data-lang="en">🗺️ Employment pathway</span>
+          <span data-lang="ar">🗺️ مسار التوظيف</span>
+          <span data-lang="fr">🗺️ Parcours d'emploi</span>
+        </h3>
+        <div class="empleo-pasos">
+          <div class="empleo-paso">
+            <span class="empleo-ico" aria-hidden="true">🔍</span>
+            <div>
+              <strong>
+                <span data-lang="es">Entrevista inicial gratuita</span>
+                <span data-lang="en">Free initial interview</span>
+                <span data-lang="ar">مقابلة أولية مجانية</span>
+                <span data-lang="fr">Entretien initial gratuit</span>
+              </strong>
+              <p>
+                <span data-lang="es">Evaluamos tus habilidades e intereses juntos.</span>
+                <span data-lang="en">We assess your skills and interests together.</span>
+                <span data-lang="ar">نقيّم مهاراتك واهتماماتك معًا.</span>
+                <span data-lang="fr">Nous évaluons vos compétences et intérêts ensemble.</span>
+              </p>
+            </div>
+          </div>
+          <div class="empleo-paso">
+            <span class="empleo-ico" aria-hidden="true">📄</span>
+            <div>
+              <strong>
+                <span data-lang="es">Elaboramos tu currículum</span>
+                <span data-lang="en">We create your CV</span>
+                <span data-lang="ar">نُعد سيرتك الذاتية</span>
+                <span data-lang="fr">Nous rédigeons votre CV</span>
+              </strong>
+              <p>
+                <span data-lang="es">En español, inglés o el idioma que necesites.</span>
+                <span data-lang="en">In Spanish, English or any language you need.</span>
+                <span data-lang="ar">بالإسبانية أو الإنجليزية أو أي لغة تحتاجها.</span>
+                <span data-lang="fr">En espagnol, anglais ou toute autre langue nécessaire.</span>
+              </p>
+            </div>
+          </div>
+          <div class="empleo-paso">
+            <span class="empleo-ico" aria-hidden="true">🎯</span>
+            <div>
+              <strong>
+                <span data-lang="es">Inscripción en el SEPE</span>
+                <span data-lang="en">SEPE registration (job office)</span>
+                <span data-lang="ar">التسجيل في مكتب التوظيف</span>
+                <span data-lang="fr">Inscription à l'office de l'emploi</span>
+              </strong>
+              <p>
+                <span data-lang="es">Te ayudamos a darte de alta como demandante de empleo.</span>
+                <span data-lang="en">We help you register as a job seeker.</span>
+                <span data-lang="ar">نساعدك على التسجيل كباحث عن عمل.</span>
+                <span data-lang="fr">Nous vous aidons à vous inscrire comme demandeur d'emploi.</span>
+              </p>
+            </div>
+          </div>
+          <div class="empleo-paso">
+            <span class="empleo-ico" aria-hidden="true">🏆</span>
+            <div>
+              <strong>
+                <span data-lang="es">Bolsa de empleo local</span>
+                <span data-lang="en">Local job board</span>
+                <span data-lang="ar">لوحة الوظائف المحلية</span>
+                <span data-lang="fr">Bourse d'emploi locale</span>
+              </strong>
+              <p>
+                <span data-lang="es">Empresas del barrio colaboran con nosotros para contratar.</span>
+                <span data-lang="en">Local businesses collaborate with us for hiring.</span>
+                <span data-lang="ar">الشركات المحلية تتعاون معنا للتوظيف.</span>
+                <span data-lang="fr">Les entreprises locales collaborent avec nous pour l'embauche.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:1rem; font-size:1.1rem; color: var(--verde-oscuro);">
+          <span data-lang="es">📅 Próximos talleres</span>
+          <span data-lang="en">📅 Upcoming workshops</span>
+          <span data-lang="ar">📅 الورش القادمة</span>
+          <span data-lang="fr">📅 Prochains ateliers</span>
+        </h3>
+        <div class="talleres-lista">
+          <div class="taller">
+            <p>
+              <i class="ti ti-file-text" aria-hidden="true"></i>
+              <span data-lang="es"> Cómo hacer un buen CV</span>
+              <span data-lang="en"> How to write a great CV</span>
+              <span data-lang="ar"> كيفية كتابة سيرة ذاتية جيدة</span>
+              <span data-lang="fr"> Comment rédiger un bon CV</span>
+            </p>
+            <span class="taller-horario">Lun 10:00h</span>
+          </div>
+          <div class="taller">
+            <p>
+              <i class="ti ti-microphone" aria-hidden="true"></i>
+              <span data-lang="es"> Entrevista de trabajo sin miedo</span>
+              <span data-lang="en"> Job interview confidence</span>
+              <span data-lang="ar"> المقابلة الوظيفية بثقة</span>
+              <span data-lang="fr"> Réussir son entretien d'embauche</span>
+            </p>
+            <span class="taller-horario">Mié 17:00h</span>
+          </div>
+          <div class="taller">
+            <p>
+              <i class="ti ti-chef-hat" aria-hidden="true"></i>
+              <span data-lang="es"> Curso hostelería (4 semanas)</span>
+              <span data-lang="en"> Hospitality course (4 weeks)</span>
+              <span data-lang="ar"> دورة الضيافة (4 أسابيع)</span>
+              <span data-lang="fr"> Cours hôtellerie (4 semaines)</span>
+            </p>
+            <span class="taller-horario">Lun–Vie 9h</span>
+          </div>
+          <div class="taller">
+            <p>
+              <i class="ti ti-device-laptop" aria-hidden="true"></i>
+              <span data-lang="es"> Informática básica y correo</span>
+              <span data-lang="en"> Basic computing & email</span>
+              <span data-lang="ar"> الحوسبة الأساسية والبريد الإلكتروني</span>
+              <span data-lang="fr"> Informatique de base et e-mail</span>
+            </p>
+            <span class="taller-horario">Jue 11:00h</span>
+          </div>
+          <div class="taller">
+            <p>
+              <i class="ti ti-heart" aria-hidden="true"></i>
+              <span data-lang="es"> Auxiliar de ayuda a domicilio</span>
+              <span data-lang="en"> Home care assistant training</span>
+              <span data-lang="ar"> تدريب مساعد الرعاية المنزلية</span>
+              <span data-lang="fr"> Formation aide à domicile</span>
+            </p>
+            <span class="taller-horario">Mar/Jue 16h</span>
+          </div>
+        </div>
+        <p style="margin-top:1rem; font-size:0.88rem; color:var(--gris-suave);">
+          <i class="ti ti-info-circle" aria-hidden="true"></i>
+          <span data-lang="es"> Todos los talleres son gratuitos. Pregunta en recepción.</span>
+          <span data-lang="en"> All workshops are free. Ask at reception.</span>
+          <span data-lang="ar"> جميع الورش مجانية. اسأل في الاستقبال.</span>
+          <span data-lang="fr"> Tous les ateliers sont gratuits. Renseignez-vous à l'accueil.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DERECHOS ═══════════════ -->
+<section class="derechos-section" id="derechos">
+  <div class="section-inner">
+    <div class="section-divider" style="background: var(--azul);" aria-hidden="true"></div>
+    <h2 class="section-title" style="color: var(--azul);">
+      <span data-lang="es">Tus derechos, siempre</span>
+      <span data-lang="en">Your rights, always</span>
+      <span data-lang="ar">حقوقك، دائمًا</span>
+      <span data-lang="fr">Vos droits, toujours</span>
+    </h2>
+    <p class="section-sub">
+      <span data-lang="es">Seas de donde seas, tienes derechos. Nadie puede quitártelos.</span>
+      <span data-lang="en">Wherever you are from, you have rights. No one can take them away.</span>
+      <span data-lang="ar">من أينما كنت، لديك حقوق. لا أحد يستطيع انتزاعها منك.</span>
+      <span data-lang="fr">D'où que vous veniez, vous avez des droits. Personne ne peut vous les enlever.</span>
+    </p>
+    <div class="derechos-grid">
+      <div class="derecho">
+        <i class="ti ti-stethoscope derecho-ico" aria-hidden="true"></i>
+        <div>
+          <h4>
+            <span data-lang="es">🏥 Atención médica urgente</span>
+            <span data-lang="en">🏥 Emergency medical care</span>
+            <span data-lang="ar">🏥 الرعاية الطبية الطارئة</span>
+            <span data-lang="fr">🏥 Soins médicaux d'urgence</span>
+          </h4>
+          <p>
+            <span data-lang="es">Cualquier persona tiene derecho a atención sanitaria de urgencia, sin importar sus papeles.</span>
+            <span data-lang="en">Everyone has the right to emergency healthcare, regardless of their documents.</span>
+            <span data-lang="ar">كل شخص له الحق في الرعاية الصحية الطارئة، بصرف النظر عن وثائقه.</span>
+            <span data-lang="fr">Toute personne a droit aux soins d'urgence, quels que soient ses documents.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="derecho">
+        <i class="ti ti-school derecho-ico" aria-hidden="true"></i>
+        <div>
+          <h4>
+            <span data-lang="es">🎒 Escolarización de menores</span>
+            <span data-lang="en">🎒 Children's right to education</span>
+            <span data-lang="ar">🎒 حق الأطفال في التعليم</span>
+            <span data-lang="fr">🎒 Scolarisation des enfants</span>
+          </h4>
+          <p>
+            <span data-lang="es">Todos los niños y niñas tienen derecho a ir al colegio. Es obligatorio y gratuito.</span>
+            <span data-lang="en">All children have the right to go to school. It is compulsory and free.</span>
+            <span data-lang="ar">لجميع الأطفال الحق في الذهاب إلى المدرسة. وهو إلزامي ومجاني.</span>
+            <span data-lang="fr">Tous les enfants ont droit à l'école. C'est obligatoire et gratuit.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="derecho">
+        <i class="ti ti-shield derecho-ico" aria-hidden="true"></i>
+        <div>
+          <h4>
+            <span data-lang="es">⚖️ Asistencia jurídica gratuita</span>
+            <span data-lang="en">⚖️ Free legal assistance</span>
+            <span data-lang="ar">⚖️ المساعدة القانونية المجانية</span>
+            <span data-lang="fr">⚖️ Assistance juridique gratuite</span>
+          </h4>
+          <p>
+            <span data-lang="es">Si tienes problemas legales o de extranjería, tienes derecho a abogado/a gratis.</span>
+            <span data-lang="en">If you have legal or immigration problems, you have the right to a free lawyer.</span>
+            <span data-lang="ar">إذا كانت لديك مشاكل قانونية أو في الهجرة، فلديك الحق في محامٍ مجاني.</span>
+            <span data-lang="fr">Si vous avez des problèmes légaux ou d'immigration, vous avez droit à un avocat gratuit.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="derecho">
+        <i class="ti ti-lock-open derecho-ico" aria-hidden="true"></i>
+        <div>
+          <h4>
+            <span data-lang="es">🛡️ Protección frente a discriminación</span>
+            <span data-lang="en">🛡️ Protection from discrimination</span>
+            <span data-lang="ar">🛡️ الحماية من التمييز</span>
+            <span data-lang="fr">🛡️ Protection contre la discrimination</span>
+          </h4>
+          <p>
+            <span data-lang="es">Nadie puede tratarte peor por tu origen, idioma o religión. Puedes denunciarlo.</span>
+            <span data-lang="en">No one can treat you worse because of your origin, language or religion. You can report it.</span>
+            <span data-lang="ar">لا أحد يستطيع معاملتك بشكل أسوأ بسبب أصلك أو لغتك أو دينك. يمكنك الإبلاغ عن ذلك.</span>
+            <span data-lang="fr">Personne ne peut vous traiter différemment à cause de votre origine, langue ou religion. Vous pouvez le signaler.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="derecho">
+        <i class="ti ti-home derecho-ico" aria-hidden="true"></i>
+        <div>
+          <h4>
+            <span data-lang="es">🏘️ Solicitar asilo y refugio</span>
+            <span data-lang="en">🏘️ Apply for asylum and refuge</span>
+            <span data-lang="ar">🏘️ طلب اللجوء والملجأ</span>
+            <span data-lang="fr">🏘️ Demander l'asile et le refuge</span>
+          </h4>
+          <p>
+            <span data-lang="es">Si huyes de una situación de peligro, puedes pedir protección internacional en España.</span>
+            <span data-lang="en">If you are fleeing danger, you can request international protection in Spain.</span>
+            <span data-lang="ar">إذا كنت تفر من موقف خطير، يمكنك طلب الحماية الدولية في إسبانيا.</span>
+            <span data-lang="fr">Si vous fuyez une situation de danger, vous pouvez demander une protection internationale en Espagne.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="derecho">
+        <i class="ti ti-users derecho-ico" aria-hidden="true"></i>
+        <div>
+          <h4>
+            <span data-lang="es">👨‍👩‍👧 Reagrupación familiar</span>
+            <span data-lang="en">👨‍👩‍👧 Family reunification</span>
+            <span data-lang="ar">👨‍👩‍👧 لم شمل الأسرة</span>
+            <span data-lang="fr">👨‍👩‍👧 Regroupement familial</span>
+          </h4>
+          <p>
+            <span data-lang="es">Con residencia legal puedes traer a tu familia. Te explicamos cómo hacerlo.</span>
+            <span data-lang="en">With legal residency you can bring your family. We explain how to do it.</span>
+            <span data-lang="ar">بالإقامة القانونية يمكنك إحضار عائلتك. نشرح لك كيفية القيام بذلك.</span>
+            <span data-lang="fr">Avec une résidence légale, vous pouvez faire venir votre famille. Nous vous expliquons comment.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACTO ═══════════════ -->
+<section class="contacto-section" id="contacto">
+  <div class="section-inner">
+    <div class="section-divider" style="background: #9FE1CB;" aria-hidden="true"></div>
+    <h2 class="section-title">
+      <span data-lang="es">Estamos aquí para ti</span>
+      <span data-lang="en">We are here for you</span>
+      <span data-lang="ar">نحن هنا من أجلك</span>
+      <span data-lang="fr">Nous sommes là pour vous</span>
+    </h2>
+    <p class="section-sub">
+      <span data-lang="es">Contáctanos por el medio que prefieras. Sin juicios, sin burocracia innecesaria.</span>
+      <span data-lang="en">Contact us in any way you prefer. No judgement, no unnecessary paperwork.</span>
+      <span data-lang="ar">تواصل معنا بأي طريقة تفضلها. لا حكم، لا أوراق غير ضرورية.</span>
+      <span data-lang="fr">Contactez-nous comme vous préférez. Sans jugement, sans bureaucratie inutile.</span>
+    </p>
+
+    <div class="contacto-grid">
+      <div class="contacto-card">
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        <h4>
+          <span data-lang="es">📞 Teléfono</span>
+          <span data-lang="en">📞 Phone</span>
+          <span data-lang="ar">📞 هاتف</span>
+          <span data-lang="fr">📞 Téléphone</span>
+        </h4>
+        <a href="tel:931234567">93 123 45 67</a>
+        <p>
+          <span data-lang="es">Hablamos: español, árabe, inglés, francés</span>
+          <span data-lang="en">We speak: Spanish, Arabic, English, French</span>
+          <span data-lang="ar">نتحدث: الإسبانية، العربية، الإنجليزية، الفرنسية</span>
+          <span data-lang="fr">Nous parlons: espagnol, arabe, anglais, français</span>
+        </p>
+        <div class="horario-badges">
+          <span class="horario-badge">Lun–Vie</span>
+          <span class="horario-badge">9h–19h</span>
+        </div>
+      </div>
+
+      <div class="contacto-card">
+        <i class="ti ti-mail" aria-hidden="true"></i>
+        <h4>📧 Email / WhatsApp</h4>
+        <a href="mailto:hola@aquiestas.org">hola@aquiestas.org</a>
+        <a href="tel:+34612345678">WhatsApp: +34 612 345 678</a>
+        <p>
+          <span data-lang="es">Respondemos en menos de 24 horas.</span>
+          <span data-lang="en">We respond within 24 hours.</span>
+          <span data-lang="ar">نرد في غضون 24 ساعة.</span>
+          <span data-lang="fr">Nous répondons en moins de 24 heures.</span>
+        </p>
+      </div>
+
+      <div class="contacto-card">
+        <i class="ti ti-map-pin" aria-hidden="true"></i>
+        <h4>
+          <span data-lang="es">📍 Dirección</span>
+          <span data-lang="en">📍 Address</span>
+          <span data-lang="ar">📍 العنوان</span>
+          <span data-lang="fr">📍 Adresse</span>
+        </h4>
+        <p>C/ Integración, 12<br>Barrio La Ribera, Rotterdam</p>
+        <p>
+          <span data-lang="es">Metro: L3 Parada Ribera<br>Bus: 42, 67, N12</span>
+          <span data-lang="en">Metro: L3 Ribera Stop<br>Bus: 42, 67, N12</span>
+          <span data-lang="ar">مترو: L3 محطة ريبيرا<br>حافلة: 42، 67، N12</span>
+          <span data-lang="fr">Métro: L3 Arrêt Ribera<br>Bus: 42, 67, N12</span>
+        </p>
+      </div>
+
+      <div class="contacto-card">
+        <i class="ti ti-clock" aria-hidden="true"></i>
+        <h4>
+          <span data-lang="es">🕒 Horarios</span>
+          <span data-lang="en">🕒 Opening hours</span>
+          <span data-lang="ar">🕒 ساعات العمل</span>
+          <span data-lang="fr">🕒 Horaires</span>
+        </h4>
+        <div class="horario-badges" style="flex-direction:column; gap:8px; margin-top:0.2rem;">
+          <span class="horario-badge" style="text-align:left;">
+            <span data-lang="es">Lun–Vie: 9:00 – 19:00</span>
+            <span data-lang="en">Mon–Fri: 9:00 – 19:00</span>
+            <span data-lang="ar">الاثنين–الجمعة: 9:00 – 19:00</span>
+            <span data-lang="fr">Lun–Ven: 9:00 – 19:00</span>
+          </span>
+          <span class="horario-badge" style="text-align:left;">
+            <span data-lang="es">Sábados: 10:00 – 14:00</span>
+            <span data-lang="en">Saturdays: 10:00 – 14:00</span>
+            <span data-lang="ar">السبت: 10:00 – 14:00</span>
+            <span data-lang="fr">Samedis: 10:00 – 14:00</span>
+          </span>
+          <span class="horario-badge" style="text-align:left;">
+            <span data-lang="es">Urgencias: 24h → 900 123 456</span>
+            <span data-lang="en">Emergencies: 24h → 900 123 456</span>
+            <span data-lang="ar">الطوارئ: 24 ساعة → 900 123 456</span>
+            <span data-lang="fr">Urgences: 24h → 900 123 456</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa simulado -->
+    <div class="mapa-mock" role="img" aria-label="Mapa de ubicación del centro Aquí Estás en C/ Integración 12, Barrio La Ribera">
+      <i class="ti ti-map-2" aria-hidden="true"></i>
+      <p>📍 C/ Integración, 12 · Barrio La Ribera</p>
+      <span>
+        <span data-lang="es">Centro Aquí Estás — a 5 min del metro L3</span>
+        <span data-lang="en">Aquí Estás Centre — 5 min from metro L3</span>
+        <span data-lang="ar">مركز هنا أنت — على بعد 5 دقائق من مترو L3</span>
+        <span data-lang="fr">Centre Aquí Estás — à 5 min du métro L3</span>
+      </span>
+      <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+        style="margin-top:0.5rem; padding: 8px 20px; background:var(--verde); color:white; border-radius:50px; font-size:0.9rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+        <span data-lang="es">Abrir en Google Maps</span>
+        <span data-lang="en">Open in Google Maps</span>
+        <span data-lang="ar">افتح في خرائط جوجل</span>
+        <span data-lang="fr">Ouvrir dans Google Maps</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <p>
+    🌿 <strong style="color:rgba(255,255,255,0.85)">Centro Aquí Estás</strong> —
+    <span data-lang="es">Punto de Integración Social · La Ribera, Rotterdam</span>
+    <span data-lang="en">Social Integration Centre · La Ribera, Rotterdam</span>
+    <span data-lang="ar">مركز الاندماج الاجتماعي · لا ريبيرا، روتردام</span>
+    <span data-lang="fr">Centre d'Intégration Sociale · La Ribera, Rotterdam</span>
+  </p>
+  <p style="margin-top:0.5rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">
+    <span data-lang="es">Financiado por el Ayuntamiento y la Unión Europea · Servicio gratuito y confidencial</span>
+    <span data-lang="en">Funded by the City Council and the European Union · Free and confidential service</span>
+    <span data-lang="ar">بتمويل من مجلس المدينة والاتحاد الأوروبي · خدمة مجانية وسرية</span>
+    <span data-lang="fr">Financé par la Mairie et l'Union Européenne · Service gratuit et confidentiel</span>
+  </p>
+</footer>
+
+<script>
+  function cambiarIdioma(lang) {
+    document.body.setAttribute('data-active-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    document.documentElement.lang = lang;
+  }
+
+  function toggleTextoGrande() {
+    document.body.classList.toggle('texto-grande');
+    const btn = document.getElementById('btn-texto');
+    const isActive = document.body.classList.contains('texto-grande');
+    btn.setAttribute('aria-pressed', isActive);
+    btn.style.background = isActive ? '#555' : '';
+    btn.style.borderColor = isActive ? '#aaa' : '';
+  }
+
+  function toggleContraste() {
+    document.body.classList.toggle('alto-contraste');
+    const btn = document.getElementById('btn-contraste');
+    const isActive = document.body.classList.contains('alto-contraste');
+    btn.setAttribute('aria-pressed', isActive);
+    btn.style.background = isActive ? '#555' : '';
+    btn.style.borderColor = isActive ? '#aaa' : '';
+  }
+
+  function leerPagina() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const texto = document.getElementById('contenido-principal').innerText.slice(0, 3000);
+      const utterance = new SpeechSynthesisUtterance(texto);
+      const lang = document.body.getAttribute('data-active-lang') || 'es';
+      utterance.lang = lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-GB' : lang === 'fr' ? 'fr-FR' : 'es-ES';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
